@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa — Dia dos Namorados ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --rosa-claro: #ffc2d1;
+            --rosa: #ff8fab;
+            --rosa-forte: #ff4d6d;
+            --vinho: #c2185b;
+            --branco: #fffaf9;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(160deg, #1a0a12 0%, #3d1028 35%, #6b1a3a 70%, #2d0f1e 100%);
+            color: var(--branco);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Corações flutuantes ── */
+        .coracoes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .coracao {
+            position: absolute;
+            bottom: -60px;
+            font-size: 1.4rem;
+            opacity: 0;
+            animation: subir linear infinite;
+        }
+
+        @keyframes subir {
+            0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+            10%  { opacity: 0.7; }
+            90%  { opacity: 0.5; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ── Tela inicial ── */
+        #telaInicial {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-claro), #ffb3c6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #telaInicial.oculta {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .caixa {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 48px 40px;
+            border-radius: 28px;
+            text-align: center;
+            max-width: 480px;
+            margin: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            animation: pulsar 3s ease-in-out infinite;
+        }
+
+        @keyframes pulsar {
+            0%, 100% { transform: scale(1); }
+            50%       { transform: scale(1.02); }
+        }
+
+        .caixa h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.6rem;
+            color: var(--vinho);
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+
+        .caixa p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .caixa button {
+            margin-top: 28px;
+            border: none;
+            background: linear-gradient(135deg, var(--rosa-forte), var(--vinho));
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 8px 24px rgba(255, 77, 109, 0.45);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .caixa button:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 32px rgba(255, 77, 109, 0.6);
+        }
+
+        /* ── Conteúdo principal ── */
+        #conteudo {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        #conteudo.visivel {
+            display: block;
+            animation: aparecer 1s ease forwards;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .nomeAnimado {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 400;
+            color: var(--rosa-claro);
+            animation: brilho 2.5s infinite alternate;
+            line-height: 1.2;
+        }
+
+        @keyframes brilho {
+            from {
+                transform: scale(1);
+                text-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
+            }
+            to {
+                transform: scale(1.06);
+                text-shadow:
+                    0 0 24px rgba(255, 20, 147, 0.8),
+                    0 0 48px rgba(255, 105, 180, 0.5);
+            }
+        }
+
+        .subtitulo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: rgba(255, 194, 209, 0.85);
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* ── Mensagem ── */
+        .mensagem {
+            max-width: 640px;
+            margin: 0 auto 50px;
+            padding: 36px 40px;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 194, 209, 0.2);
+            border-radius: 20px;
+            text-align: center;
+            line-height: 1.9;
+            font-size: 1.05rem;
+            color: rgba(255, 250, 249, 0.92);
+        }
+
+        .mensagem .destaque {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--rosa-claro);
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .assinatura {
+            margin-top: 24px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--rosa);
+        }
+
+        /* ── Galeria ── */
+        .secao-galeria {
+            padding: 20px 20px 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .secao-galeria h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 1.6rem;
+            color: var(--rosa-claro);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: auto auto;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 14px 14px 20px;
+            border-radius: 4px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: default;
+        }
+
+        .polaroid:nth-child(1) { grid-column: 1 / 3; transform: rotate(-3deg); }
+        .polaroid:nth-child(2) { grid-column: 3 / 5; transform: rotate(2deg); margin-top: 24px; }
+        .polaroid:nth-child(3) { grid-column: 5 / 7; transform: rotate(-1.5deg); }
+        .polaroid:nth-child(4) { grid-column: 2 / 4; transform: rotate(2.5deg); margin-top: 8px; }
+        .polaroid:nth-child(5) { grid-column: 4 / 6; transform: rotate(-2deg); margin-top: 8px; }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 20px 45px rgba(255, 77, 109, 0.35);
+            z-index: 2;
+        }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+        }
+
+        /* Fotos verticais/colagem — mostra a imagem inteira sem cortar */
+        .polaroid img.img-completa {
+            object-fit: contain;
+            background: #f5f5f5;
+        }
+
+        .polaroid img.img-colagem {
+            aspect-ratio: 1 / 1;
+        }
+
+        .polaroid img.img-vertical {
+            aspect-ratio: 2 / 3;
+        }
+
+        .polaroid span {
+            display: block;
+            margin-top: 12px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--vinho);
+            text-align: center;
+        }
+
+        /* ── Música ── */
+        .secao-musica {
+            max-width: 520px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .secao-musica h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--rosa-claro);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .player-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 194, 209, 0.15);
+        }
+
+        .player-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 152px;
+            border: none;
+        }
+
+        .nota-musica {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: rgba(255, 194, 209, 0.55);
+            font-style: italic;
+        }
+
+        .texto-final {
+            max-width: 640px;
+            margin: 40px auto 0;
+            padding: 32px 36px;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 194, 209, 0.2);
+            border-radius: 20px;
+            line-height: 1.9;
+            font-size: 1.05rem;
+            color: rgba(255, 250, 249, 0.92);
+        }
+
+        .texto-final .destaque {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--rosa-claro);
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        /* ── Rodapé ── */
+        footer {
+            text-align: center;
+            padding: 30px 20px 50px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.6rem;
+            color: var(--rosa);
+            opacity: 0.8;
+        }
+
+        /* ── Responsivo ── */
+        @media (max-width: 768px) {
+            .galeria {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+                gap: 20px;
+            }
+
+            .polaroid:nth-child(n) {
+                grid-column: auto;
+                margin-top: 0 !important;
+                transform: rotate(0deg) !important;
+            }
+
+            .polaroid:nth-child(odd)  { transform: rotate(-1.5deg) !important; }
+            .polaroid:nth-child(even) { transform: rotate(1.5deg)  !important; }
+
+            .polaroid:last-child {
+                grid-column: 1 / -1;
+                max-width: 280px;
+                justify-self: center;
+            }
+
+            .mensagem {
+                padding: 28px 24px;
+                margin: 0 16px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            .polaroid:last-child {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="coracoes" id="coracoes" aria-hidden="true"></div>
+
+    <!-- Tela inicial -->
+    <div id="telaInicial">
+        <div class="caixa">
+            <h1>❤️ Uma Surpresa Para Você ❤️</h1>
+            <p>
+                Vanessa, preparei algo especial para celebrar
+                nossa história e tudo o que construímos juntos.
+            </p>
+            <button onclick="abrirSite()">Clique para abrir sua surpresa ❤️</button>
+        </div>
+    </div>
+
+    <!-- Conteúdo -->
+    <div id="conteudo">
+
+        <section class="hero">
+            <h1 class="nomeAnimado">❤️ Vanessa ❤️</h1>
+            <p class="subtitulo">Feliz Dia dos Namorados — 12 de Junho</p>
+        </section>
+
+        <section class="mensagem">
+            <span class="destaque">Para a mulher que ilumina meus dias</span>
+            <p>
+                Cada momento ao seu lado é um presente que guardo no coração.
+                Você transformou minha vida com seu sorriso, sua força e seu amor.
+                Obrigado por caminhar comigo, por acreditar em nós e por ser
+                exatamente quem você é.
+            </p>
+            <p style="margin-top: 16px;">
+                Que este Dia dos Namorados seja só mais um capítulo
+                da nossa história linda — e que venham muitos, muitos outros
+                ao seu lado.
+            </p>
+            <p class="assinatura">Com todo meu amor,<br>Jhoseph Elson ❤️</p>
+        </section>
+
+        <section class="secao-galeria">
+            <h2>Nossos Momentos 📸</h2>
+            <div class="galeria">
+
+                <div class="polaroid">
+                    <img src="foto1.jpg.png" alt="Nosso amor">
+                    <span>Nosso Amor ❤️</span>
+                </div>
+
+                <div class="polaroid">
+                    <img src="foto2.jpg.png" alt="Momentos especiais">
+                    <span>Momentos Especiais ✨</span>
+                </div>
+
+                <div class="polaroid">
+                    <img class="img-completa img-colagem" src="foto3.jpg.png" alt="Eu e você">
+                    <span>Eu e Você 💕</span>
+                </div>
+
+                <div class="polaroid">
+                    <img class="img-completa img-vertical" src="foto4.jpg.png" alt="Nossa história">
+                    <span>Nossa História 📸</span>
+                </div>
+
+                <div class="polaroid">
+                    <img src="foto5.jpg.png" alt="Para sempre">
+                    <span>Para Sempre ❤️</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="secao-musica">
+            <h2>Nossa Música 🎵</h2>
+            <div class="player-wrapper">
+                <iframe
+                    id="spotifyPlayer"
+                    title="Nossa música no Spotify"
+                    src=""
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+            </div>
+            <p class="nota-musica">A música começa assim que você abrir a surpresa 🎶</p>
+
+            <div class="texto-final">
+                <p>
+                    Muito obrigado por compartilhar sua vida comigo, com você ao meu lado
+                    me sinto o homem mais realizado do mundo, nós dois lado a lado, sinto
+                    que nada é impossível, mesmo com todas as adversidades do mundo eu sei
+                    que tudo vai dar certo, pois tenho você ao meu lado, te amo muito,
+                    agradeço todos os dias a Deus por ter te colocado em minha vida.
+                </p>
+                <p style="margin-top: 16px;">
+                    Eu lembro como se fosse ontem, quando eu tinha uns 11 anos e orei a Deus
+                    pedindo por uma mulher igual minha mãe, forte, íntegra, leal e companheira,
+                    acabou que Ele me deu muito mais do que eu pedi, oro a Deus que ele nos
+                    abençoe e que chegue o dia que eu vou te ver linda de branco no altar
+                    falando aceito.
+                </p>
+                <p style="margin-top: 16px;">
+                    Vou encerrar por aqui se não vai ficar enorme kkk, não caberia em linhas
+                    para dizer o quanto te amo e como tudo é melhor ao seu lado, te desejo um
+                    feliz dia dos namorados e aceite de coração esse singelo presente. s2
+                </p>
+            </div>
+        </section>
+
+        <footer>Te amo, Vanessa ❤️</footer>
+
+    </div>
+
+    <script>
+        const SPOTIFY_TRACK = '66rhnZizvTv2ufYpyHoWoW';
+
+        function criarCoracoes() {
+            const container = document.getElementById('coracoes');
+            const emojis = ['❤️', '💕', '💖', '💗', '✨', '🌹'];
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('span');
+                el.className = 'coracao';
+                el.textContent = emojis[i % emojis.length];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.animationDuration = (8 + Math.random() * 10) + 's';
+                el.style.animationDelay = (Math.random() * 12) + 's';
+                el.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+                container.appendChild(el);
+            }
+        }
+
+        function iniciarMusica() {
+            const player = document.getElementById('spotifyPlayer');
+            player.src =
+                'https://open.spotify.com/embed/track/' + SPOTIFY_TRACK +
+                '?utm_source=generator&autoplay=1';
+        }
+
+        function abrirSite() {
+            const tela = document.getElementById('telaInicial');
+            const conteudo = document.getElementById('conteudo');
+
+            tela.classList.add('oculta');
+            conteudo.classList.add('visivel');
+
+            iniciarMusica();
+
+            setTimeout(function () {
+                tela.style.display = 'none';
+            }, 800);
+        }
+
+        criarCoracoes();
+    </script>
+</body>
+</html>
+
+
